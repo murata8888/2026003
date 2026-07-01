@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>むらっちゼミ・中国語クイズ・旅行編</title>
+
+<style>
+body{
+    font-family:"Yu Gothic",sans-serif;
+    background:linear-gradient(#2F5D9F,#4F86C6,#A9D6F5);
+    margin:0;
+    text-align:center;
+    color:white;
+}
+
+.container{
+    max-width:700px;
+    margin:40px auto;
+    background:rgba(255,255,255,0.15);
+    border-radius:20px;
+    padding:30px;
+    backdrop-filter:blur(6px);
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+.icon{
+    font-size:60px;
+}
+
+.question{
+    font-size:40px;
+    margin-top:20px;
+}
+
+.pinyin{
+    font-size:22px;
+    color:#ffe082;
+    margin-bottom:20px;
+}
+
+button{
+    display:block;
+    width:90%;
+    margin:12px auto;
+    padding:15px;
+    font-size:22px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:white;
+    color:#2F5D9F;
+    transition:.3s;
+}
+
+button:hover{
+    background:#FFD54F;
+}
+
+#result{
+    font-size:28px;
+    margin-top:20px;
+    font-weight:bold;
+}
+
+#next{
+    display:none;
+    background:#43A047;
+    color:white;
+}
+
+.score{
+    font-size:35px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="icon">✈️🧳🌍</div>
+
+<h1>むらっちゼミ・中国語クイズ・旅行編</h1>
+
+<div class="question" id="word"></div>
+<div class="pinyin" id="pinyin"></div>
+
+<div id="choices"></div>
+
+<div id="result"></div>
+
+<button id="next" onclick="nextQuestion()">次の問題 ▶</button>
+
+</div>
+
+<script>
+
+const quiz=[
+
+{
+word:"机票",
+pinyin:"jī piào",
+correct:"航空券",
+choices:["航空券","ホテル","パスポート"]
+},
+
+{
+word:"动车",
+pinyin:"dòng chē",
+correct:"高速鉄道",
+choices:["飛行機","高速鉄道","タクシー"]
+},
+
+{
+word:"行李",
+pinyin:"xíng li",
+correct:"荷物",
+choices:["地図","荷物","空港"]
+},
+
+{
+word:"导游",
+pinyin:"dǎo yóu",
+correct:"ガイド",
+choices:["運転手","ガイド","駅員"]
+},
+
+{
+word:"行程",
+pinyin:"xíng chéng",
+correct:"旅程・スケジュール",
+choices:["ホテル","旅程・スケジュール","切符"]
+}
+
+];
+
+let current=0;
+let score=0;
+
+function showQuestion(){
+
+document.getElementById("result").innerHTML="";
+document.getElementById("next").style.display="none";
+
+let q=quiz[current];
+
+document.getElementById("word").innerHTML=q.word;
+document.getElementById("pinyin").innerHTML=q.pinyin;
+
+let html="";
+
+q.choices.sort(()=>Math.random()-0.5);
+
+q.choices.forEach(choice=>{
+
+html+=`<button onclick="check('${choice}')">${choice}</button>`;
+
+});
+
+document.getElementById("choices").innerHTML=html;
+
+}
+
+function check(ans){
+
+let q=quiz[current];
+
+let buttons=document.querySelectorAll("#choices button");
+
+buttons.forEach(b=>b.disabled=true);
+
+if(ans==q.correct){
+
+score++;
+
+document.getElementById("result").innerHTML="⭕ 正解！";
+
+document.getElementById("result").style.color="#FFF176";
+
+}else{
+
+document.getElementById("result").innerHTML="❌ 残念！<br>正解：" + q.correct;
+
+document.getElementById("result").style.color="#FFCDD2";
+
+}
+
+document.getElementById("next").style.display="inline-block";
+
+}
+
+function nextQuestion(){
+
+current++;
+
+if(current<quiz.length){
+
+showQuestion();
+
+}else{
+
+document.querySelector(".container").innerHTML=
+
+`<div class="icon">🎉✈️</div>
+
+<h1>終了！</h1>
+
+<div class="score">
+
+あなたの点数は<br>
+
+${score} / ${quiz.length} 点
+
+</div>
+
+<h2>お疲れさまでした！</h2>
+
+`;
+
+}
+
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
